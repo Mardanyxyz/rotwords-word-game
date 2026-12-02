@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROTWORDS — the word game where letters rot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <span class="logo">ROTWORDS</span>
+      <span class="tagline">Letters rot. Spell fast or they turn to mould.</span>
+    </div>
+    <div class="hud">
+      <div class="stat"><span class="stat-label">TIME</span><span class="stat-value" id="timer">1:30</span></div>
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="score">0</span></div>
+      <div class="stat"><span class="stat-label">WORDS</span><span class="stat-value" id="words-count">0</span></div>
+      <div class="stat"><span class="stat-label">MOULD</span><span class="stat-value" id="mould-count">0</span></div>
+      <button id="mute-btn" aria-pressed="false">🔊 Sound</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel left">
+      <h2>Your word</h2>
+      <div id="word-bar" class="empty">Pick letters…</div>
+      <div id="word-len"></div>
+      <p id="feedback" data-kind="info">Letters rot. Spell fast or they turn to mould.</p>
+      <div class="actions">
+        <button id="submit-btn" class="primary">Submit ⏎</button>
+        <button id="undo-btn">Undo ⌫</button>
+        <button id="restart-btn">Restart (R)</button>
+      </div>
+      <div class="howto">
+        <h3>How to play</h3>
+        <ul>
+          <li><b>Click or drag</b> touching letters to spell a word of 3+ letters.</li>
+          <li><b>Fresh letters pay double</b> — score is length² × freshness.</li>
+          <li>Submitted letters <b>regrow fresh</b>. Rotted tiles turn to <b>mould ✚</b>.</li>
+          <li>Mould <b>spreads rot</b> to neighbours. Clear it by spelling a word beside it.</li>
+          <li>90 seconds. Most points wins. <b>Enter</b> submits, <b>Backspace</b> undoes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="board">
+      <div id="grid" aria-label="Letter grid"></div>
+      <p class="legend"><span class="swatch fresh"></span> fresh
+        <span class="swatch fading"></span> fading
+        <span class="swatch rotten"></span> about to rot
+        <span class="swatch mould"></span> mould ✚ — blocked</p>
+    </section>
+
+    <section class="panel right">
+      <h2>Best words</h2>
+      <ol id="best-list"></ol>
+      <div class="tip">
+        <h3>Why letters rot</h3>
+        <p>Every tile drains over ~25 seconds — the ring shows its freshness.
+        A tile at zero becomes mould, blocks the square, and slowly rots its
+        neighbours. Spell beside mould to scrub it clean (+25).</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="title-screen" class="overlay">
+    <div class="card">
+      <h1>ROTWORDS</h1>
+      <p class="twist">Letters rot. Spell fast or they turn to mould.</p>
+      <div class="howto-card">
+        <h2>How to play</h2>
+        <ol>
+          <li><b>Click or drag</b> touching letters to spell a word (3+ letters).</li>
+          <li><b>Enter</b> or the Submit button scores it: length² × freshness bonus.</li>
+          <li>Used letters <b>regrow fresh</b>. Unused letters <b>rot in ~25s</b>.</li>
+          <li>A rotted tile becomes <b>mould ✚</b> and spreads rot — spell beside it to clear it.</li>
+          <li><b>90 seconds.</b> Best score wins. <span id="wordlist-size">0</span> words in the book.</li>
+        </ol>
+        <p class="controls">Controls: click / drag letters · Enter submit · Backspace undo · R restart · M mute</p>
+      </div>
+      <button id="start-btn" class="primary big">▶ Start playing</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="card">
+      <h1>TIME'S UP!</h1>
+      <p class="twist">The mould takes the board — for now.</p>
+      <div class="final-stats">
+        <div class="final-stat"><span class="stat-label">FINAL SCORE</span><span class="stat-value big" id="final-score">0</span></div>
+        <div class="final-stat"><span class="stat-label">WORDS FOUND</span><span class="stat-value big" id="final-words">0</span></div>
+        <div class="final-stat"><span class="stat-label">BEST WORD</span><span class="stat-value" id="final-best-word">—</span></div>
+      </div>
+      <h2>Your best words</h2>
+      <ol id="end-best-list"></ol>
+      <button id="play-again-btn" class="primary big">↻ Play again</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
